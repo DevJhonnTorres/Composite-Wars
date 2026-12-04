@@ -8,12 +8,12 @@ export class ActionPanel {
 
   render() {
     this.container.innerHTML = `
-      <h2>⚡ Acciones</h2>
+      <h2><svg class="oct" aria-hidden="true" focusable="false"><use href="#oct-zap"/></svg> Acciones</h2>
       <div class="action-buttons">
-        <button class="btn btn--attack"  data-action="attack">⚔️ Atacar</button>
-        <button class="btn btn--move"    data-action="move">🏃 Mover</button>
-        <button class="btn btn--defend"  data-action="defend">🛡️ Defender</button>
-        <button class="btn btn--group"   id="btn-create-group">📦 Crear Grupo</button>
+        <button class="btn btn--attack"  data-action="attack"><svg class="oct" aria-hidden="true" focusable="false"><use href="#oct-flame"/></svg> Atacar</button>
+        <button class="btn btn--move"    data-action="move"><svg class="oct" aria-hidden="true" focusable="false"><use href="#oct-rocket"/></svg> Mover</button>
+        <button class="btn btn--defend"  data-action="defend"><svg class="oct" aria-hidden="true" focusable="false"><use href="#oct-shield"/></svg> Defender</button>
+        <button class="btn btn--group"   id="btn-create-group"><svg class="oct" aria-hidden="true" focusable="false"><use href="#oct-package"/></svg> Crear Grupo</button>
       </div>
       <div class="log-header">
         <span>TRAZA DE EJECUCIÓN</span>
@@ -111,7 +111,7 @@ export class ActionPanel {
   _showEmpty() {
     const log = this.container.querySelector('#action-log');
     if (!log) return;
-    log.innerHTML = '<p class="log-empty">⚠️ Sin unidades en el campo...</p>';
+    log.innerHTML = '<p class="log-empty"><svg class="oct" aria-hidden="true" focusable="false"><use href="#oct-alert"/></svg> Sin unidades en el campo...</p>';
   }
 
   _checkActiveMission() {
