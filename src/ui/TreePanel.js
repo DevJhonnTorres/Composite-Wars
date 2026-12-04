@@ -8,7 +8,7 @@ export class TreePanel {
     this.container.innerHTML = '';
 
     if (!this.state.army) {
-      this.container.innerHTML = '<p class="tree-empty">👆 Arrastra una unidad aquí para empezar.</p>';
+      this.container.innerHTML = '<p class="tree-empty"><svg class="oct" aria-hidden="true" focusable="false"><use href="#oct-arrow-down"/></svg> Arrastra una unidad aquí para empezar.</p>';
       return;
     }
 

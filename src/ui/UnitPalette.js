@@ -8,7 +8,7 @@ export class UnitPalette {
     this.container.innerHTML = '';
 
     if (this.state.palette.length === 0) {
-      this.container.innerHTML = '<p class="palette-empty">✅ Todas las unidades desplegadas.</p>';
+      this.container.innerHTML = '<p class="palette-empty"><svg class="oct" aria-hidden="true" focusable="false"><use href="#oct-check-circle"/></svg> Todas las unidades desplegadas.</p>';
       return;
     }
 

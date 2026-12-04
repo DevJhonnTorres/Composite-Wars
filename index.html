@@ -6,17 +6,35 @@
   <title>COMPOSITE WARS // Análisis de Algoritmos</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="fonts/GeistMonoVF.woff" as="font" type="font/woff" crossorigin />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+
+<!-- Octicons (GitHub, MIT) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="oct-flame" viewBox="0 0 16 16"><path fill="currentColor" d="M9.533.753V.752c.217 2.385 1.463 3.626 2.653 4.81C13.37 6.74 14.498 7.863 14.498 10c0 3.5-3 6-6.5 6S1.5 13.512 1.5 10c0-1.298.536-2.56 1.425-3.286.376-.308.862 0 1.035.454C4.46 8.487 5.581 8.419 6 8c.282-.282.341-.811-.003-1.5C4.34 3.187 7.035.75 8.77.146c.39-.137.726.194.763.607ZM7.998 14.5c2.832 0 5-1.98 5-4.5 0-1.463-.68-2.19-1.879-3.383l-.036-.037c-1.013-1.008-2.3-2.29-2.834-4.434-.322.256-.63.579-.864.953-.432.696-.621 1.58-.046 2.73.473.947.67 2.284-.278 3.232-.61.61-1.545.84-2.403.633a2.79 2.79 0 0 1-1.436-.874A3.198 3.198 0 0 0 3 10c0 2.53 2.164 4.5 4.998 4.5Z"/></symbol>
+  <symbol id="oct-rocket" viewBox="0 0 16 16"><path fill="currentColor" d="M14.064 0h.186C15.216 0 16 .784 16 1.75v.186a8.752 8.752 0 0 1-2.564 6.186l-.458.459c-.314.314-.641.616-.979.904v3.207c0 .608-.315 1.172-.833 1.49l-2.774 1.707a.749.749 0 0 1-1.11-.418l-.954-3.102a1.214 1.214 0 0 1-.145-.125L3.754 9.816a1.218 1.218 0 0 1-.124-.145L.528 8.717a.749.749 0 0 1-.418-1.11l1.71-2.774A1.748 1.748 0 0 1 3.31 4h3.204c.288-.338.59-.665.904-.979l.459-.458A8.749 8.749 0 0 1 14.064 0ZM8.938 3.623h-.002l-.458.458c-.76.76-1.437 1.598-2.02 2.5l-1.5 2.317 2.143 2.143 2.317-1.5c.902-.583 1.74-1.26 2.499-2.02l.459-.458a7.25 7.25 0 0 0 2.123-5.127V1.75a.25.25 0 0 0-.25-.25h-.186a7.249 7.249 0 0 0-5.125 2.123ZM3.56 14.56c-.732.732-2.334 1.045-3.005 1.148a.234.234 0 0 1-.201-.064.234.234 0 0 1-.064-.201c.103-.671.416-2.273 1.15-3.003a1.502 1.502 0 1 1 2.12 2.12Zm6.94-3.935c-.088.06-.177.118-.266.175l-2.35 1.521.548 1.783 1.949-1.2a.25.25 0 0 0 .119-.213ZM3.678 8.116 5.2 5.766c.058-.09.117-.178.176-.266H3.309a.25.25 0 0 0-.213.119l-1.2 1.95ZM12 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></symbol>
+  <symbol id="oct-shield" viewBox="0 0 16 16"><path fill="currentColor" d="M7.467.133a1.748 1.748 0 0 1 1.066 0l5.25 1.68A1.75 1.75 0 0 1 15 3.48V7c0 1.566-.32 3.182-1.303 4.682-.983 1.498-2.585 2.813-5.032 3.855a1.697 1.697 0 0 1-1.33 0c-2.447-1.042-4.049-2.357-5.032-3.855C1.32 10.182 1 8.566 1 7V3.48a1.75 1.75 0 0 1 1.217-1.667Zm.61 1.429a.25.25 0 0 0-.153 0l-5.25 1.68a.25.25 0 0 0-.174.238V7c0 1.358.275 2.666 1.057 3.86.784 1.194 2.121 2.34 4.366 3.297a.196.196 0 0 0 .154 0c2.245-.956 3.582-2.104 4.366-3.298C13.225 9.666 13.5 8.36 13.5 7V3.48a.251.251 0 0 0-.174-.237l-5.25-1.68ZM8.75 4.75v3a.75.75 0 0 1-1.5 0v-3a.75.75 0 0 1 1.5 0ZM9 10.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></symbol>
+  <symbol id="oct-package" viewBox="0 0 16 16"><path fill="currentColor" d="m8.878.392 5.25 3.045c.54.314.872.89.872 1.514v6.098a1.75 1.75 0 0 1-.872 1.514l-5.25 3.045a1.75 1.75 0 0 1-1.756 0l-5.25-3.045A1.75 1.75 0 0 1 1 11.049V4.951c0-.624.332-1.201.872-1.514L7.122.392a1.75 1.75 0 0 1 1.756 0ZM7.875 1.69l-4.63 2.685L8 7.133l4.755-2.758-4.63-2.685a.248.248 0 0 0-.25 0ZM2.5 5.677v5.372c0 .09.047.171.125.216l4.625 2.683V8.432Zm6.25 8.271 4.625-2.683a.25.25 0 0 0 .125-.216V5.677L8.75 8.432Z"/></symbol>
+  <symbol id="oct-zap" viewBox="0 0 16 16"><path fill="currentColor" d="M9.504.43a1.516 1.516 0 0 1 2.437 1.713L10.415 5.5h2.123c1.57 0 2.346 1.909 1.22 3.004l-7.34 7.142a1.249 1.249 0 0 1-.871.354h-.302a1.25 1.25 0 0 1-1.157-1.723L5.633 10.5H3.462c-1.57 0-2.346-1.909-1.22-3.004L9.503.429Zm1.047 1.074L3.286 8.571A.25.25 0 0 0 3.462 9H6.75a.75.75 0 0 1 .694 1.034l-1.713 4.188 6.982-6.793A.25.25 0 0 0 12.538 7H9.25a.75.75 0 0 1-.683-1.06l2.008-4.418.003-.006a.036.036 0 0 0-.004-.009l-.006-.006-.008-.001c-.003 0-.006.002-.009.004Z"/></symbol>
+  <symbol id="oct-trophy" viewBox="0 0 16 16"><path fill="currentColor" d="M3.217 6.962A3.75 3.75 0 0 1 0 3.25v-.5C0 1.784.784 1 1.75 1h1.356c.228-.585.796-1 1.462-1h6.864c.647 0 1.227.397 1.462 1h1.356c.966 0 1.75.784 1.75 1.75v.5a3.75 3.75 0 0 1-3.217 3.712 5.014 5.014 0 0 1-2.771 3.117l.144 1.446c.005.05.03.12.114.204.086.087.217.17.373.227.283.103.618.274.89.568.285.31.467.723.467 1.226v.75h1.25a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1 0-1.5H4v-.75c0-.503.182-.916.468-1.226.27-.294.606-.465.889-.568.139-.048.266-.126.373-.227.084-.085.109-.153.114-.204l.144-1.446a5.015 5.015 0 0 1-2.77-3.117ZM4.5 1.568V5.5a3.5 3.5 0 1 0 7 0V1.568a.068.068 0 0 0-.068-.068H4.568a.068.068 0 0 0-.068.068Zm2.957 8.902-.12 1.204c-.093.925-.858 1.47-1.467 1.691a.766.766 0 0 0-.3.176c-.037.04-.07.093-.07.21v.75h5v-.75c0-.117-.033-.17-.07-.21a.766.766 0 0 0-.3-.176c-.609-.221-1.374-.766-1.466-1.69l-.12-1.204a5.064 5.064 0 0 1-1.087 0ZM13 2.5v2.872a2.25 2.25 0 0 0 1.5-2.122v-.5a.25.25 0 0 0-.25-.25H13Zm-10 0H1.75a.25.25 0 0 0-.25.25v.5c0 .98.626 1.813 1.5 2.122Z"/></symbol>
+  <symbol id="oct-arrow-down" viewBox="0 0 16 16"><path fill="currentColor" d="M13.03 8.22a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L3.47 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l2.97 2.97V3.75a.75.75 0 0 1 1.5 0v7.44l2.97-2.97a.75.75 0 0 1 1.06 0Z"/></symbol>
+  <symbol id="oct-alert" viewBox="0 0 16 16"><path fill="currentColor" d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></symbol>
+  <symbol id="oct-check-circle" viewBox="0 0 16 16"><path fill="currentColor" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm1.5 0a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Zm10.28-1.72-4.5 4.5a.75.75 0 0 1-1.06 0l-2-2a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l1.47 1.47 3.97-3.97a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042Z"/></symbol>
+  <symbol id="oct-book" viewBox="0 0 16 16"><path fill="currentColor" d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.25 2.25Z"/></symbol>
+  <symbol id="oct-x" viewBox="0 0 16 16"><path fill="currentColor" d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.749.749 0 0 1 1.275.326.749.749 0 0 1-.215.734L9.06 8l3.22 3.22a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L8 9.06l-3.22 3.22a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z"/></symbol>
+  <symbol id="oct-arrow-right" viewBox="0 0 16 16"><path fill="currentColor" d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></symbol>
+  <symbol id="oct-check" viewBox="0 0 16 16"><path fill="currentColor" d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></symbol>
+</svg>
+
 
   <!-- ══════════════════════════════════════════════════
        SPLASH SCREEN
   ══════════════════════════════════════════════════ -->
   <div id="splash" class="splash">
-    <canvas id="matrix-canvas" class="splash__canvas"></canvas>
-    <div class="splash__scanlines"></div>
+    <div class="splash__grid bg-grid" aria-hidden="true"></div>
 
     <div class="splash__content">
       <div class="splash__sys-tag">
@@ -24,15 +42,16 @@
       </div>
 
       <div class="splash__logo-wrap">
-        <h1 class="splash__title" id="splash-title" data-glitch="COMPOSITE WARS">
+        <h1 class="splash__title sr-only" id="splash-title" data-glitch="COMPOSITE WARS">
           COMPOSITE WARS
         </h1>
+        <p class="wordmark wordmark--hero" aria-hidden="true"><span class="wordmark__a">Composite</span><span class="wordmark__b">Wars</span></p>
         <p class="splash__subtitle">PATTERN DESIGN ENGINE // DESIGN PATTERNS</p>
       </div>
 
       <div class="splash__meta">
         <div class="splash__course">
-          ─── PROYECTO FINAL &nbsp;/&nbsp; ANÁLISIS DE ALGORITMOS ───
+          PROYECTO FINAL &nbsp;/&nbsp; ANÁLISIS DE ALGORITMOS
         </div>
 
         <div class="splash__authors">
@@ -59,8 +78,10 @@
       </div>
 
       <button class="splash__cta" id="splash-cta" disabled>
-        [ INICIAR MISIÓN &nbsp;→ ]
+        INICIAR MISIÓN <svg class="oct" aria-hidden="true" focusable="false"><use href="#oct-arrow-right"/></svg>
       </button>
+
+      <p class="byline">by Zynex Labs</p>
     </div>
   </div>
 
@@ -69,12 +90,12 @@
        TUTORIAL / BRIEFING SCREEN
   ══════════════════════════════════════════════════ -->
   <div id="tutorial" class="tutorial hidden">
-    <div class="tutorial__scanlines"></div>
+    <div class="tutorial__grid-bg bg-grid" aria-hidden="true"></div>
 
     <div class="tutorial__inner">
       <div class="tutorial__header">
         <div class="tutorial__sys">// MISSION_BRIEFING // COMPOSITE_PATTERN</div>
-        <h2 class="tutorial__title">¿QUÉ VAS A APRENDER?</h2>
+        <h2 class="tutorial__title">¿Qué vas a <em>aprender?</em></h2>
         <p class="tutorial__intro">
           El <strong>patrón Composite</strong> permite tratar objetos individuales y grupos de objetos
           de manera <strong>uniforme</strong>, construyendo estructuras jerárquicas tipo árbol.
@@ -83,7 +104,7 @@
 
         <div class="tutorial__uml">
           <span class="uml-box uml-interface">«interface»<br/>Unidad<br/><em>atacar() / mover()</em></span>
-          <span class="uml-arrow">▼</span>
+          <span class="uml-arrow" aria-hidden="true"><svg class="oct" aria-hidden="true" focusable="false"><use href="#oct-arrow-down"/></svg></span>
           <div class="uml-row">
             <span class="uml-box uml-leaf">Soldado<br/><em>Leaf</em></span>
             <span class="uml-box uml-leaf">Médico<br/><em>Leaf</em></span>
@@ -176,7 +197,7 @@ ejercito.atacar();  // Composite: 3 respuestas</pre>
                 Observa cómo <em>una sola unidad</em> responde.
               </p>
               <div class="phase-card__units">
-                🪖 Soldado — 20 dmg &nbsp;|&nbsp; 🚑 Médico — 30 heal &nbsp;|&nbsp; 🚓 Tanque — 50 dmg
+                Soldado — 20 dmg &nbsp;|&nbsp; Médico — 30 heal &nbsp;|&nbsp; Tanque — 50 dmg
               </div>
             </div>
             <div class="phase-card__code">
@@ -189,7 +210,7 @@ ejercito.atacar();  // Composite: 3 respuestas</pre>
 }</pre>
             </div>
           </div>
-          <div class="phase-card__tag">⬡ Sin hijos — actúa solo</div>
+          <div class="phase-card__tag">Sin hijos — actúa solo</div>
         </div>
 
         <!-- FASE 02 -->
@@ -222,7 +243,7 @@ ejercito.atacar();  // Composite: 3 respuestas</pre>
 }</pre>
             </div>
           </div>
-          <div class="phase-card__tag">⬡ Contiene otros objetos</div>
+          <div class="phase-card__tag">Contiene otros objetos</div>
         </div>
 
         <!-- FASE 03 -->
@@ -239,7 +260,7 @@ ejercito.atacar();  // Composite: 3 respuestas</pre>
                 de cualquier tipo — Leaf o Composite — sin restricciones.
               </p>
               <p><span class="label">EN EL JUEGO:</span>
-                Usa "📦 Crear Grupo" para anidar grupos dentro de grupos.
+                Usa "Crear Grupo" para anidar grupos dentro de grupos.
                 Observa el árbol jerárquico que se construye en tiempo real.
               </p>
             </div>
@@ -248,14 +269,14 @@ ejercito.atacar();  // Composite: 3 respuestas</pre>
               <pre>Ejército            ← root
  ├── Batallón Norte  ← Composite
  │    ├── Escuadrón A← Composite
- │    │    ├── 🪖    ← Leaf
- │    │    └── 🪖    ← Leaf
- │    └── 🚓         ← Leaf
+ │    │    ├── Soldado    ← Leaf
+ │    │    └── Soldado    ← Leaf
+ │    └── Tanque         ← Leaf
  └── Batallón Sur
-      └── 🚑         ← Leaf</pre>
+      └── Médico         ← Leaf</pre>
             </div>
           </div>
-          <div class="phase-card__tag">⬡ Composite de Composites</div>
+          <div class="phase-card__tag">Composite de Composites</div>
         </div>
 
         <!-- FASE 04 -->
@@ -287,14 +308,16 @@ ejercito.atacar();  // Composite: 3 respuestas</pre>
  ↓ medico.atacar()     ✓</pre>
             </div>
           </div>
-          <div class="phase-card__tag">⬡ O(n) — recorre todo el árbol</div>
+          <div class="phase-card__tag">O(n) — recorre todo el árbol</div>
         </div>
 
       </div><!-- /tutorial__grid -->
 
       <button class="tutorial__cta" id="tutorial-cta">
-        [ COMENZAR JUEGO &nbsp;→ ]
+        COMENZAR JUEGO <svg class="oct" aria-hidden="true" focusable="false"><use href="#oct-arrow-right"/></svg>
       </button>
+
+      <p class="byline">by Zynex Labs</p>
     </div>
   </div>
 
@@ -306,8 +329,8 @@ ejercito.atacar();  // Composite: 3 respuestas</pre>
 
     <header class="game-header">
       <div class="game-header__brand">
-        <span class="game-header__tag">SYS_ACTIVE</span>
-        <h1 class="game-header__title">COMPOSITE WARS</h1>
+        <h1 class="game-header__title wordmark" aria-label="Composite Wars"><span class="wordmark__a">Composite</span><span class="wordmark__b">Wars</span></h1>
+        <span class="game-header__tag"><span class="status-dot" aria-hidden="true"></span>SYS_ACTIVE</span>
       </div>
       <nav class="phase-nav">
         <button class="phase-btn" data-phase="1">
@@ -327,7 +350,7 @@ ejercito.atacar();  // Composite: 3 respuestas</pre>
           <span class="phase-btn__label">RECURSIVIDAD</span>
         </button>
       </nav>
-      <button class="game-header__briefing-btn" id="btn-briefing">[ BRIEFING ]</button>
+      <button class="game-header__briefing-btn" id="btn-briefing">BRIEFING</button>
     </header>
 
     <!-- Barra de concepto activo -->
@@ -370,6 +393,11 @@ ejercito.atacar();  // Composite: 3 respuestas</pre>
     <div class="code-terminal">
       <div id="code-panel" class="code-terminal__body"></div>
     </div>
+
+    <footer class="site-footer">
+      <span class="site-footer__brand">Composite<em>Wars</em></span>
+      <span class="site-footer__by">by Zynex Labs</span>
+    </footer>
 
   </div><!-- /game -->
 

@@ -207,7 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!active) {
       el.innerHTML = `
         <div class="mission-complete">
-          <div class="mission-complete__trophy">🏆</div>
+          <div class="mission-complete__trophy"><svg class="oct" aria-hidden="true" focusable="false"><use href="#oct-trophy"/></svg></div>
           <h2>¡MISIONES COMPLETADAS!</h2>
           <p>Has dominado el patrón <strong>Composite</strong>.</p>
           <p class="mission-complete__summary">

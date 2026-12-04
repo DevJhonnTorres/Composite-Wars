@@ -8,10 +8,10 @@ export class EducationOverlay {
     clearTimeout(this._timeout);
     this.container.innerHTML = `
       <div class="edu-card edu-card--visible">
-        <div class="edu-card__concept">📚 ${concept || 'Composite Pattern'}</div>
+        <div class="edu-card__concept"><svg class="oct" aria-hidden="true" focusable="false"><use href="#oct-book"/></svg> ${concept || 'Composite Pattern'}</div>
         <h3 class="edu-card__title">${title}</h3>
         <div class="edu-card__msg">${message}</div>
-        <button class="edu-card__close" aria-label="cerrar">✕</button>
+        <button class="edu-card__close" aria-label="cerrar"><svg class="oct" aria-hidden="true" focusable="false"><use href="#oct-x"/></svg></button>
       </div>
     `;
     this.container.querySelector('.edu-card__close')
@@ -60,7 +60,7 @@ for (Unidad hijo : hijos) {
     };
     const code = codeMap[mission.id] || '';
     this.show(
-      `✅ ${mission.title}`,
+      `${mission.title}`,
       `<p>Concepto: <strong>${mission.conceptDesc}</strong></p>
        ${code ? `<pre class="edu-code">${code}</pre>` : ''}`,
       mission.concept
